@@ -1,0 +1,192 @@
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Content\bomba.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Content\pared-irrompible-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Content\pared-rompible-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Content\suelo-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Content\suelo-quemado-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.exe
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.deps.json
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.runtimeconfig.json
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\MonoGame.Framework.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.Direct2D1.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.Direct3D11.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.DXGI.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.MediaFoundation.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.XAudio2.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.XInput.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\mgcb.tool.restore
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.csproj.AssemblyReference.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfoInputs.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfo.cs
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.csproj.CoreCompileInputs.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberma.A09AAEDC.Up2Date
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\refint\Bomberman-POO.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.genruntimeconfig.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman-POO\obj\Debug\net9.0-windows\ref\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Content\bomba.xnb
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Content\pared-irrompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Content\pared-rompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Content\suelo-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Content\suelo-quemado-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.exe
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.deps.json
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.runtimeconfig.json
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\MonoGame.Framework.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.Direct2D1.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.Direct3D11.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.DXGI.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.MediaFoundation.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.XAudio2.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\bin\Debug\net9.0-windows\SharpDX.XInput.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\mgcb.tool.restore
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.csproj.AssemblyReference.cache
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfoInputs.cache
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfo.cs
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.csproj.CoreCompileInputs.cache
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberma.A09AAEDC.Up2Date
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\refint\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\Bomberman-POO.genruntimeconfig.cache
+C:\Users\alumno.ET26\Desktop\POO-Simanca\Juego-POO---Bomberman\Bomberman-POO\obj\Debug\net9.0-windows\ref\Bomberman-POO.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Content\bomba.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Content\pared-irrompible-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Content\pared-rompible-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Content\suelo-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Content\suelo-quemado-pixel-art.xnb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.deps.json
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.runtimeconfig.json
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\MonoGame.Framework.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\SharpDX.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\SharpDX.Direct2D1.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\SharpDX.Direct3D11.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\SharpDX.DXGI.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\SharpDX.MediaFoundation.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\SharpDX.XAudio2.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\bin\Debug\net9.0-windows\SharpDX.XInput.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\mgcb.tool.restore
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.csproj.AssemblyReference.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfoInputs.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfo.cs
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.csproj.CoreCompileInputs.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberma.A09AAEDC.Up2Date
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\refint\Bomberman-POO.dll
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.genruntimeconfig.cache
+C:\Users\Alumno\Desktop\Simanca-POO\Bomberman\obj\Debug\net9.0-windows\ref\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Content\bomba.xnb
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Content\pared-irrompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Content\pared-rompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Content\suelo-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Content\suelo-quemado-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.deps.json
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.runtimeconfig.json
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\MonoGame.Framework.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\SharpDX.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\SharpDX.Direct2D1.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\SharpDX.Direct3D11.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\SharpDX.DXGI.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\SharpDX.MediaFoundation.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\SharpDX.XAudio2.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\bin\Debug\net9.0-windows\SharpDX.XInput.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\mgcb.tool.restore
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.csproj.AssemblyReference.cache
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfoInputs.cache
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfo.cs
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.csproj.CoreCompileInputs.cache
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberma.A09AAEDC.Up2Date
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\refint\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.genruntimeconfig.cache
+C:\Users\alumno.ET26\Desktop\Simanca\Bomberman\obj\Debug\net9.0-windows\ref\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\bomba.xnb
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\pared-irrompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\pared-rompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\suelo-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\suelo-quemado-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Bomberman-POO.deps.json
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Bomberman-POO.runtimeconfig.json
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\MonoGame.Framework.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\SharpDX.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\SharpDX.Direct2D1.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\SharpDX.Direct3D11.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\SharpDX.DXGI.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\SharpDX.MediaFoundation.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\SharpDX.XAudio2.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\SharpDX.XInput.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\mgcb.tool.restore
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.csproj.AssemblyReference.cache
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfoInputs.cache
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfo.cs
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.csproj.CoreCompileInputs.cache
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberma.A09AAEDC.Up2Date
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\refint\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\Bomberman-POO.genruntimeconfig.cache
+C:\Users\alumno.ET26\Desktop\antigravity game\obj\Debug\net9.0-windows\ref\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\creeper_sheet.png
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\skeleton_sheet.png
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\steve_sheet.png
+C:\Users\alumno.ET26\Desktop\antigravity game\bin\Debug\net9.0-windows\Content\zombie_sheet.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\creeper_sheet.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\skeleton_sheet.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\steve_sheet.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\zombie_sheet.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\bomba.xnb
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\pared-irrompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\pared-rompible-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\suelo-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\suelo-quemado-pixel-art.xnb
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.exe
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.deps.json
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.runtimeconfig.json
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\MonoGame.Framework.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\SharpDX.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\SharpDX.Direct2D1.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\SharpDX.Direct3D11.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\SharpDX.DXGI.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\SharpDX.MediaFoundation.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\SharpDX.XAudio2.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\SharpDX.XInput.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\mgcb.tool.restore
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.csproj.AssemblyReference.cache
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfoInputs.cache
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.AssemblyInfo.cs
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.csproj.CoreCompileInputs.cache
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberma.A09AAEDC.Up2Date
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\refint\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.pdb
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\Bomberman-POO.genruntimeconfig.cache
+C:\Users\alumno.ET26\Desktop\Bomberman\obj\Debug\net9.0-windows\ref\Bomberman-POO.dll
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\fondo_controles.jpg
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\fondo_menu.jpg
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\powerup_bomba_potenciada.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\powerup_colocacion_rapida.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\powerup_escudo.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\powerup_velocidad.png
+C:\Users\alumno.ET26\Desktop\Bomberman\bin\Debug\net9.0-windows\Content\powerup_vida_extra.png

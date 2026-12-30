@@ -1,0 +1,262 @@
+# Estudio Examen - Juego POO (Bomberman)
+
+Este documento contiene la guía completa, estructurada y pedagógica para comprender la arquitectura, el funcionamiento de las clases, la conversión de estructuras de datos y ejercicios prácticos de programación orientada a objetos (POO) sobre el proyecto Bomberman desarrollado en MonoGame / C#.
+
+---
+
+## 1. Arquitectura General y Flujo del Juego
+
+El juego está desarrollado sobre el framework **MonoGame** aplicando patrones de Programación Orientada a Objetos (POO).
+
+### 1.1 Ciclo de Vida del Motor (MonoGame)
+Toda aplicación MonoGame se basa en cuatro métodos esenciales contenidos en la clase principal `Game1`:
+1. **`Initialize()`**: Configura variables iniciales, crea la lista de mapas y los botones del menú.
+2. **`LoadContent()`**: Carga en memoria las texturas 2D (`Texture2D`), spritesheets y fuentes de texto pixeladas.
+3. **`Update(GameTime gameTime)`**: Núcleo de lógica que corre 60 veces por segundo. Gestiona la lectura del teclado/arcade, el avance de temporizadores, el movimiento de entidades, las IAs enemigas y las colisiones.
+4. **`Draw(GameTime gameTime)`**: Renderizado visual. Dibuja primero el suelo, luego los muros, las bombas, las explosiones, los ítems y finalmente los personajes y la interfaz de usuario (HUD).
+
+### 1.2 Máquina de Estados (`EstadoJuego`)
+El juego utiliza una enumeración (`enum`) para controlar qué pantalla se ejecuta:
+* `Menu`: Muestra el menú principal con botones interactivos (Jugar, Controles, Salir).
+* `Controles`: Pantalla informativa que explica los mandos de teclado y panel arcade.
+* `Jugando`: Ejecuta la partida activa, IAs, bombas y físicas.
+* `Pausa`: Se activa en plena partida pulsando la tecla **`O`** (botón superior arcade) o **`P`**, congelando el juego y mostrando el menú de Reanudar, Volver a jugar o Salir con el mismo cuadro del final.
+* `Fin`: Se activa cuando el jugador muere o cuando elimina a todos los rivales, mostrando estadísticas y opción de revancha.
+
+### 1.3 Sistema de Grilla y Coordenadas
+* **Tamaño de Celda (`TamanoCelda = 64` px):** Cada casilla del tablero mide 64x64 píxeles.
+* **Matriz Lógica (`int[,] _mapa` de 12 filas x 22 columnas):**
+  * `0`: Suelo libre (transitable).
+  * `1`: Muro irrompible (bloque sólido permanente).
+  * `2`: Bloque rompible (se destruye con fuego y puede soltar Power-Ups).
+* **Conversión de Coordenadas:**
+  * **Posición en Mundo (`Vector2 Posicion`):** Coordenadas continuas en píxeles con punto flotante (ej: `X = 128.5f, Y = 64.0f`).
+  * **Posición en Celda (`Point Celda`):** Coordenada discreta de matriz calculada con el centro del participante:
+    $$\text{Celda.X} = \lfloor(\text{Posicion.X} + 32) / 64\rfloor, \quad \text{Celda.Y} = \lfloor(\text{Posicion.Y} + 32) / 64\rfloor$$
+
+---
+
+## 2. Estudio Profundo de la Clase Padre: `Participante`
+
+La clase `Participante` es la **clase base** (padre) abstracta conceptual de todas las entidades móviles del juego. Tanto el `Jugador` (humano) como `EnemigoIA` (zombies, creepers, esqueletos) heredan de ella.
+
+### 2.1 Pilares de POO aplicados en `Participante`
+* **Herencia:** Define atributos y comportamientos comunes para que `Jugador` y `EnemigoIA` no dupliquen código.
+* **Encapsulamiento:** Protege variables críticas como la vida (`Vida`), la velocidad (`_speed`) y el temporizador de invulnerabilidad (`_tiempoInvulnerable`) usando modificadores `protected` y `private`.
+* **Polimorfismo:** Métodos declarados como `virtual` (`Update`, `Draw`, `RecibirDanio`) permiten que los hijos adapten o extiendan el comportamiento sin alterar el contrato común.
+
+### 2.2 Atributos Principales de `Participante`
+* `Vida`: Cantidad de corazones o golpes que resiste antes de morir (`EstaVivo = false`).
+* `_speed`: Rapidez de desplazamiento en píxeles por segundo.
+* `MaxBombas`: Límite de bombas simultáneas que puede colocar.
+* `RangoExplosion`: Alcance en casillas que tendrán sus bombas.
+* `_tiempoInvulnerable`: Tiempo durante el cual la entidad parpadea y no puede recibir daño consecutivo (evita muertes instantáneas por múltiples llamas).
+* `DireccionActual` y `CuadroAnimacion`: Controlan qué fotograma del spritesheet se dibuja según hacia dónde mira la entidad (Abajo, Arriba, Derecha, Izquierda).
+
+### 2.3 Mecánica de Colisión (`EsColision`)
+El método `EsColision` evalúa dos cosas antes de permitir un paso:
+1. **Colisión contra el Mapa:** Convierte la caja de colisión (`Rectangle`) del participante en índices de filas y columnas. Si cualquier celda ocupada contiene un `1` (muro fijo) o un `2` (bloque rompible), devuelve `true`.
+2. **Colisión contra Bombas:** Si una bomba ya no es traspasable para esa entidad, se comporta como un bloque sólido. Si la entidad está adentro de la bomba recién puesta, se le permite salir pero no volver a entrar (verificando la reducción del área de intersección `Rectangle.Intersect`).
+
+---
+
+## 3. Estudio Profundo del Sistema de Bombas y Explosiones
+
+El sistema de explosiones está gobernado por la clase `Bomba`, la clase `Explosion` y el procesador de daño en `Game1`.
+
+### 3.1 Ciclo de Vida de una Bomba
+1. **Creación:** Al pulsar la tecla de bomba, se instancia una `new Bomba` en la celda donde está parado el participante, guardando su referencia como `Propietario` y su `Rango`.
+2. **Mecánica de Escape:** La propiedad `PuedeTraspasarPropietario = true` permite que quien la colocó pueda caminar y salir de su propia casilla. En el momento exacto en que el jugador sale del área de la bomba, `PuedeTraspasarPropietario` cambia a `false` de forma irreversible.
+3. **Mecha (`TiempoMecha = 1.2s`):** Cada frame se descuenta el tiempo transcurrido (`delta`). Al llegar a 0, la bomba pasa a estado `Explotada = true`.
+
+### 3.2 Algoritmo de Propagación de Llamas (4 Direcciones)
+Cuando la bomba detona, llama a `ObtenerCeldasAfectadas`:
+* Comienza en la celda de origen $(X, Y)$.
+* Dispara rayos en las 4 direcciones ortogonales: Arriba $(0, -1)$, Abajo $(0, 1)$, Izquierda $(-1, 0)$ y Derecha $(1, 0)$ hasta cubrir la distancia del `Rango`.
+* **Reglas de Interrupción:**
+  * Si encuentra un muro irrompible (`1`): El rayo se corta de inmediato; la pared detiene la explosión.
+  * Si encuentra un bloque rompible (`2`): La explosión alcanza ese bloque, lo destruye (convirtiéndolo en `0`), tiene un 35% de probabilidad de generar un `PowerUp`, y **detiene el rayo en esa dirección**.
+  * Si encuentra otra bomba activa: Provoca una **reacción en cadena**, forzando la detonación inmediata de la segunda bomba.
+
+### 3.3 Matriz de Peligro Global (`MapaPeligro`)
+Para que las IAs enemigas sean inteligentes y no se suiciden, antes de que las bombas estallen se proyecta una matriz estática en memoria `MapaPeligro[12, 22]`. Si una celda tiene `1`, los enemigos saben que esa casilla va a explotar y calculan rutas de escape.
+
+---
+
+## 4. Cómo Pasar de un Sistema de `List<int[,] switch/collection>` a un Array (`int[][,]`)
+
+Actualmente, las plantillas de los mapas están almacenadas en una lista genérica:
+```csharp
+private List<int[,]> _plantillasMapas;
+```
+En C#, una `List<T>` es una colección dinámica. Un **Array** (`T[]`) es una estructura de datos de tamaño fijo, con mejor rendimiento de lectura y menor sobrecarga en memoria.
+
+### 4.1 Definición Conceptual con Identificación por Nombre (Enum o Índices)
+Para identificar claramente cada uno de los 6 mapas dentro del array principal, lo más limpio y profesional en POO es declarar una enumeración para los mapas:
+
+```csharp
+// Enumeración para identificar cada mapa dentro del array
+public enum IndiceMapa
+{
+    Mapa1 = 0,
+    Mapa2 = 1,
+    Mapa3 = 2,
+    Mapa4 = 3,
+    Mapa5 = 4,
+    Mapa6 = 5
+}
+```
+
+### 4.2 Paso a Paso de la Modificación en el Código
+
+#### Paso 1: Cambiar el tipo de variable en `Game1.cs`
+Sustituir:
+```csharp
+// ANTES (Lista dinámica):
+private List<int[,]> _plantillasMapas;
+
+// AHORA (Array de matrices bidimensionales):
+private int[][,] _plantillasMapas;
+```
+
+#### Paso 2: Adaptar el método `CrearMapas()` para devolver un Array
+En lugar de `new List<int[,]>`, creamos un array de 6 posiciones e identificamos explícitamente cada tramo:
+
+```csharp
+private int[][,] CrearMapas()
+{
+    // Creamos el array principal de tamaño exacto 6
+    int[][,] mapas = new int[6][,];
+
+    // ==========================================
+    // TRAMO 1: Mapa1 = Posición 0 (Mapa Clásico Base)
+    // ==========================================
+    mapas[(int)IndiceMapa.Mapa1] = new int[,] {
+        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+        { 1, 0, 0, 2, 0, 2, 0, 2, 0, 0, 0, 2, 2, 0, 1, 0, 1, 0, 2, 1, 0, 1 },
+        // ... (resto de filas)
+        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
+    };
+
+    // ==========================================
+    // TRAMO 2: Mapa2 = Posición 1 (Pasillos Centrales)
+    // ==========================================
+    mapas[(int)IndiceMapa.Mapa2] = new int[,] {
+        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+        // ... (contenido del mapa 2)
+        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
+    };
+
+    // ==========================================
+    // TRAMO 3: Mapa3 = Posición 2 (Laberinto)
+    // ==========================================
+    mapas[(int)IndiceMapa.Mapa3] = new int[,] { ... };
+
+    // ==========================================
+    // TRAMO 4: Mapa4 = Posición 3 (Fortaleza)
+    // ==========================================
+    mapas[(int)IndiceMapa.Mapa4] = new int[,] { ... };
+
+    // ==========================================
+    // TRAMO 5: Mapa5 = Posición 4 (Arena Abierta)
+    // ==========================================
+    mapas[(int)IndiceMapa.Mapa5] = new int[,] { ... };
+
+    // ==========================================
+    // TRAMO 6: Mapa6 = Posición 5 (Cuadrícula Densa)
+    // ==========================================
+    mapas[(int)IndiceMapa.Mapa6] = new int[,] { ... };
+
+    return mapas;
+}
+```
+
+#### Paso 3: Adaptar la selección en `ObtenerMapaAleatorio()`
+En arrays, el tamaño se consulta con `.Length` en vez de `.Count`:
+```csharp
+private int[,] ObtenerMapaAleatorio()
+{
+    if (_plantillasMapas == null || _plantillasMapas.Length == 0)
+        _plantillasMapas = CrearMapas();
+
+    // En arrays se usa .Length:
+    _mapaActualIndice = _rng.Next(_plantillasMapas.Length);
+
+    int[,] plantilla = _plantillasMapas[_mapaActualIndice];
+    int[,] copia = new int[FilasMapa, ColumnasMapa];
+    Array.Copy(plantilla, copia, plantilla.Length);
+    return copia;
+}
+```
+
+---
+
+## 5. Resumen Ejecutivo (Síntesis de Alto Impacto para Examen)
+
+1. **Jerarquía POO:** `Participante` centraliza vida, velocidad, colisión y spritesheet. Sus subclases `Jugador` y `EnemigoIA` sobrescriben `Update` para dotar de comportamiento humano (lectura de botones) o artificial (búsqueda de caminos BFS).
+2. **Colisiones:** Se procesan en dos fases: lógica de cuadrícula (para muros de matriz `1` y `2`) y física de rectángulos continuos (para personajes y bombas).
+3. **Corner Sliding:** Si el jugador choca contra una esquina pero su eje está a menos de 12 píxeles del centro del pasillo, el algoritmo lo desliza automáticamente hacia el espacio libre para no trabar el movimiento.
+4. **Bombas:** Cuentan con mecha de 1.2 segundos, no colisionan con su dueño hasta que este sale de la celda, y propagan fuego ortogonal que se corta en muros duros, rompe bloques blandos y provoca explosiones en cadena.
+5. **Array vs List:** Los arreglos `int[][,]` tienen longitud predefinida inmutable y acceso $O(1)$ directo por índice numérico, ideal para configuraciones estáticas de mapas donde no se requiere agregar o quitar niveles en tiempo de ejecución.
+
+---
+
+## 6. Banco de 10 Ejercicios Prácticos Escalonados (Del más básico al más avanzado)
+
+Realiza estos ejercicios en tu copia del proyecto para dominar POO y la lógica del juego.
+
+### Ejercicio 1 (Nivel Muy Fácil): Personalizar Vidas y Velocidad Inicial
+* **Objetivo:** Modificar el constructor de `Jugador` en `Game1.cs`.
+* **Consigna:** Haz que el jugador comience la partida con 3 vidas en lugar de 2, y aumenta su velocidad inicial de `125f` a `145f`.
+* **Concepto evaluado:** Constructores, herencia y atributos `protected`.
+
+### Ejercicio 2 (Nivel Fácil): Ajustar el Temporizador de Mecha de la Bomba
+* **Objetivo:** Localizar la constante en la clase `Bomba`.
+* **Consigna:** Cambia la duración de la mecha de `1.2f` a `2.0f` segundos para darle más tiempo al jugador de escapar de la explosión.
+* **Concepto evaluado:** Constantes de clase (`const float`) y flujo de tiempo (`delta`).
+
+### Ejercicio 3 (Nivel Fácil): Aumentar la Tasa de Aparición de Power-Ups
+* **Objetivo:** Modificar el método `ProcesarExplosiones()`.
+* **Consigna:** Actualmente los bloques rompibles destruidos tienen un 35% de probabilidad de soltar un ítem (`_rng.NextDouble() < 0.35`). Modifícalo para que la probabilidad sea del 65%.
+* **Concepto evaluado:** Generación de números pseudoaleatorios y condiciones de probabilidad.
+
+### Ejercicio 4 (Nivel Medio-Fácil): Crear un Nuevo Tipo de Power-Up ("Super Fuego")
+* **Objetivo:** Extender la enumeración `TipoPowerUp` y el método `AplicarPowerUp`.
+* **Consigna:** Añade el valor `SuperFuego` al enum `TipoPowerUp`. Al recogerlo, el rango de explosión del participante debe aumentar en +3 casillas en vez de +1.
+* **Concepto evaluado:** Enums, sentencias `switch` y métodos modificadores de estado.
+
+### Ejercicio 5 (Nivel Medio): Programar la Función del Botón 'Y' (Arcade)
+* **Objetivo:** Dar funcionalidad al método `EjecutarAccionBotonY(...)` en `Jugador`.
+* **Consigna:** Implementa que al pulsar el botón `Y`, si el jugador tiene bombas activas en el mapa colocadas por él, todas sus bombas detonen inmediatamente sin esperar a que termine su mecha (habilidad de Detonador Remoto).
+* **Concepto evaluado:** Recorrido de colecciones (`List<Bomba>`), verificación de pertenencia (`b.Propietario == this`) y activación de métodos.
+
+### Ejercicio 6 (Nivel Medio): Temporizador de Fin de Partida (Muerte Súbita)
+* **Objetivo:** Controlar el tiempo global en `ActualizarPartida`.
+* **Consigna:** Añade una cuenta regresiva de 90 segundos. Si el tiempo llega a 0 y aún hay enemigos vivos, declara la partida como derrota (`TerminarPartida(false)`).
+* **Concepto evaluado:** Variables de estado temporal y control de flujo de fin de juego.
+
+### Ejercicio 7 (Nivel Medio-Avanzado): Diferenciar Velocidades y Atributos por Personalidad de IA
+* **Objetivo:** Modificar el constructor de `EnemigoIA`.
+* **Consigna:** Según la personalidad asignada en el constructor:
+  * Si es `Cazador`: velocidad `135f`, vida `1`.
+  * Si es `Trampero`: velocidad `110f`, `MaxBombas = 2`.
+  * Si es `Estratega`: velocidad `120f`, `RangoExplosion = 2`.
+* **Concepto evaluado:** Polimorfismo basado en estado interno y personalización de subclases.
+
+### Ejercicio 8 (Nivel Avanzado): Implementar el Paso de List a Array de Mapas
+* **Objetivo:** Aplicar la guía de la sección 4 de este documento.
+* **Consigna:** Reemplaza `List<int[,]>` por `int[][,]` en `_plantillasMapas` e inicializa cada uno de los 6 mapas asociándolos a un `enum IndiceMapa`.
+* **Concepto evaluado:** Estructuras de datos estáticas vs dinámicas y refactorización de código limpio.
+
+### Ejercicio 9 (Nivel Avanzado): Mecánica de Empujar / Patear Bombas
+* **Objetivo:** Modificar `EsColision` y la clase `Bomba`.
+* **Consigna:** Cuando un participante camine en dirección a una bomba sólida, en lugar de bloquearse, la bomba debe adquirir una velocidad de desplazamiento en esa dirección hasta chocar con una pared o bloque.
+* **Concepto evaluado:** Físicas de interacción entre objetos dinámicos y vectores de dirección.
+
+### Ejercicio 10 (Nivel Experto): Modo Multijugador Local (Segundo Jugador Humano)
+* **Objetivo:** Instanciar un segundo objeto de tipo `Jugador` en `Game1`.
+* **Consigna:**
+  * Modifica `Jugador` para recibir un esquema de controles (Jugador 1: Arcade / Flechas + F/G; Jugador 2: Teclado WASD + Espacio).
+  * Posiciona al Jugador 2 en la esquina opuesta del mapa.
+  * Agrega las vidas y puntuación del Jugador 2 en el HUD superior.
+* **Concepto evaluado:** Instanciación múltiple de objetos, desacoplamiento de controles mediante parámetros de configuración y diseño de interfaces compartidas en POO.

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Examen - Juego POO (BomberCraft)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #202124;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 40px 20px;
+        }
+        .doc-page {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 60px 80px;
+            box-shadow: 0 1px 3px rgba(60,64,67,0.15), 0 1px 2px rgba(60,64,67,0.3);
+            border-radius: 8px;
+        }
+        h1 {
+            color: #1a73e8;
+            border-bottom: 2px solid #e8eaed;
+            padding-bottom: 12px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #202124;
+            border-bottom: 1px solid #dadce0;
+            padding-bottom: 8px;
+            margin-top: 36px;
+            font-size: 22px;
+        }
+        h3 {
+            color: #188038;
+            margin-top: 24px;
+            font-size: 18px;
+        }
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background-color: #f1f3f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #c5221f;
+        }
+        pre {
+            background-color: #202124;
+            color: #e8eaed;
+            padding: 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.88em;
+            line-height: 1.45;
+        }
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+        ul, ol {
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .highlight-box {
+            background-color: #e8f0fe;
+            border-left: 4px solid #1a73e8;
+            padding: 14px 18px;
+            border-radius: 0 6px 6px 0;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #dadce0;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f3f4;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="doc-page">
+    <h1>Estudio Examen - Juego POO (BomberCraft)</h1>
+    <p><em>Documento de preparación para examen sobre Programación Orientada a Objetos aplicada a MonoGame / C#.</em></p>
+
+    <div class="highlight-box">
+        <strong>Resumen de Objetivos:</strong> Este documento desglosa la arquitectura completa del juego, el funcionamiento profundo de la clase base <code>Participante</code>, el sistema de <code>Bomba</code>s, la carga de texturas con sistemas a prueba de fallos, la conversión de colecciones <code>List</code> a <code>Array</code> con identificación semántica, las nuevas modificaciones visuales (resolución 800x600 y fondos ilustrados) y un banco de 10 ejercicios escalonados para examen.
+    </div>
+
+    <h2>1. Arquitectura General y Flujo del Motor MonoGame</h2>
+    <ul>
+        <li><strong><code>Initialize()</code>:</strong> Configura colecciones, mapas y dimensiones.</li>
+        <li><strong><code>LoadContent()</code>:</strong> Transfiere texturas y fondos a la memoria gráfica (GPU).</li>
+        <li><strong><code>Update(GameTime gameTime)</code>:</strong> Lógica a 60 FPS: inputs (teclado/arcade), temporizadores, IAs y colisiones.</li>
+        <li><strong><code>Draw(GameTime gameTime)</code>:</strong> Renderizado gráfico en capas: Fondo &rarr; Tablero &rarr; Bombas &rarr; Personajes &rarr; HUD / Menús.</li>
+    </ul>
+
+    <h3>Máquina de Estados (<code>EstadoJuego</code>)</h3>
+    <ul>
+        <li><code>Menu</code>: Menú principal con fondo ilustrado, título <strong>BomberCraft</strong>, subtítulo verde <strong>Ultimo Trabajo POO</strong> y botones interactivos.</li>
+        <li><code>Controles</code>: Explicación de mandos (Teclado y Arcade) centralizada dentro del marco temático.</li>
+        <li><code>Jugando</code>: Bucle principal de la partida activa.</li>
+        <li><code>Pausa</code>: Pausa la partida pulsando <strong><code>O</code></strong> o <strong><code>P</code></strong>, congelando la acción con opciones de Reanudar, Nuevo juego, Menú o Salir.</li>
+        <li><code>Fin</code>: Determinación de victoria o derrota con estadísticas.</li>
+    </ul>
+
+    <h2>2. Carga y Gestión de Texturas del Mapa (¿Dónde y Cómo Sucede?)</h2>
+    
+    <h3>A. Dónde se declaran los campos (Líneas 48-52 de <code>Game1.cs</code>)</h3>
+    <pre><code>private Texture2D _TexturaPared;         // Bloque irrompible
+private Texture2D _TexturaBloque;        // Bloque rompible
+private Texture2D _TexturaSuelo;         // Césped transitable
+private Texture2D _TexturaSueloQuemado;  // Suelo tras explosión
+private Texture2D _TexturaBomba;         // Sprite de bomba</code></pre>
+
+    <h3>B. Dónde y cómo se cargan (<code>LoadContent()</code> en Líneas 113-145)</h3>
+    <p>Ocurre en <code>LoadContent()</code> mediante dos mecanismos:</p>
+    <ol>
+        <li><strong>Content Pipeline de MonoGame:</strong>
+            <pre><code>try { _TexturaBloque = Content.Load&lt;Texture2D&gt;("pared-rompible-pixel-art"); } catch { _TexturaBloque = null; }</code></pre>
+            MonoGame busca los archivos binarios compilados <code>.xnb</code> en la carpeta <code>Content/</code> y los transfiere a la VRAM. El bloque <code>try/catch</code> evita caídas si el archivo falta.
+        </li>
+        <li><strong>Carga directa por Stream (para PNGs y JPGs):</strong>
+            <pre><code>using var stream = File.OpenRead(ruta);
+return Texture2D.FromStream(GraphicsDevice, stream);</code></pre>
+            Permite cargar directamente archivos de imagen estándar del disco decodificándolos al vuelo.
+        </li>
+    </ol>
+
+    <h3>C. Sistema de Respaldo Seguro (Fallback)</h3>
+    <p>En <code>DibujarPartida()</code>, la función <code>DibujarTexturaOUsuario(textura, destino, colorFallback)</code> comprueba si la imagen está cargada. Si es <code>null</code>, dibuja un cuadro de color representativo para que el juego nunca se rompa.</p>
+
+    <h2>3. Clase Padre: <code>Participante</code></h2>
+    <p>Clase base abstracta conceptual para <code>Jugador</code> y <code>EnemigoIA</code>:</p>
+    <ul>
+        <li><strong>Atributos:</strong> <code>Vida</code> (protegido), <code>_speed</code>, <code>MaxBombas</code>, <code>RangoExplosion</code> y <code>_tiempoInvulnerable</code>.</li>
+        <li><strong>Colisiones (<code>EsColision</code>):</strong> Comprueba la grilla matricial para muros (valores <code>1</code> y <code>2</code>) y cajas continuas <code>Rectangle</code> para bombas sólidas.</li>
+        <li><strong>Animación:</strong> <code>ActualizarAnimacion</code> conmuta entre 4 fotogramas a $8.2 \times \text{delta}$.</li>
+    </ul>
+
+    <h2>4. Sistema de Bombas y Explosiones</h2>
+    <ul>
+        <li><strong>Ciclo de Vida:</strong> Mecha de 1.2 segundos (<code>TiempoMecha</code>). Permite al dueño escapar de su celda antes de volverse sólida (<code>PuedeTraspasarPropietario</code>).</li>
+        <li><strong>Propagación Ortogonal:</strong> Se expande en 4 direcciones. Se corta ante muros irrompibles (<code>1</code>), rompe bloques destructibles (<code>2</code>) con 35% de soltar Power-Ups, y genera <strong>reacciones en cadena</strong> al tocar otras bombas.</li>
+        <li><strong>Mapa de Peligro Global:</strong> Matriz compartida proyectada cada cuadro para que las IAs detecten las casillas mortales antes de la detonación física.</li>
+    </ul>
+
+    <h2>5. Migración de <code>List</code> a <code>Array</code> con Identificadores</h2>
+    <pre><code>public enum IndiceMapa { Mapa1 = 0, Mapa2 = 1, Mapa3 = 2, Mapa4 = 3, Mapa5 = 4, Mapa6 = 5 }
+
+private int[][,] CrearMapas()
+{
+    int[][,] mapas = new int[6][,];
+    mapas[(int)IndiceMapa.Mapa1] = new int[,] { ... }; // Tramo 1
+    mapas[(int)IndiceMapa.Mapa2] = new int[,] { ... }; // Tramo 2
+    // ...
+    return mapas;
+}</code></pre>
+
+    <h2>6. Resumen de las Modificaciones Implementadas</h2>
+    <ol>
+        <li><strong>Escala de Pantalla 800x600:</strong> La jugabilidad original completa ($1584 \times 800$ nativos, 22 columnas x 12 filas, celdas de 64px) se renderiza a través de un <code>RenderTarget2D</code> virtual y se escala limpiamente a 800x600 sin modificar los mapas ni texturas.</li>
+        <li><strong>Fondos Temáticos de Minecraft:</strong>
+            <ul>
+                <li><strong>Controles:</strong> Fondo con marco de piedra e información completamente centralizada.</li>
+                <li><strong>Menú Principal:</strong> Ilustración con Bomberman en el mundo de bloques.</li>
+            </ul>
+        </li>
+        <li><strong>Títulos y Márgenes:</strong> Título cambiado a <strong>BomberCraft</strong> en dorado, sector verde cambiado a <strong>Ultimo Trabajo POO</strong>, con más de 100 píxeles de margen respecto a los botones.</li>
+        <li><strong>Menú de Pausa (Tecla 'O' / 'P'):</strong>
+            <ul>
+                <li>Botón <strong>"Nuevo juego? Nuevo mapa"</strong> (reemplaza a Jugar de nuevo).</li>
+                <li>Botón <strong>"Menu"</strong> para volver al menú de inicio.</li>
+                <li>Botón <strong>"REANUDAR"</strong> y <strong>"SALIR"</strong>.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>7. Banco de 10 Ejercicios Prácticos Escalonados</h2>
+    <ol>
+        <li><strong>Nivel 1:</strong> Vida y velocidad base en <code>Jugador</code>.</li>
+        <li><strong>Nivel 2:</strong> Duración de la mecha en <code>Bomba</code>.</li>
+        <li><strong>Nivel 3:</strong> Probabilidad de Power-Ups en <code>ProcesarExplosiones()</code>.</li>
+        <li><strong>Nivel 4:</strong> Crear el power-up <code>SuperFuego</code> (+3 casillas).</li>
+        <li><strong>Nivel 5:</strong> Programar detonación remota en el botón <code>Y</code>.</li>
+        <li><strong>Nivel 6:</strong> Temporizador de cuenta regresiva de 90 segundos.</li>
+        <li><strong>Nivel 7:</strong> Personalización de atributos por personalidad en <code>EnemigoIA</code>.</li>
+        <li><strong>Nivel 8:</strong> Migración de listas a <code>int[][,]</code> usando <code>IndiceMapa</code>.</li>
+        <li><strong>Nivel 9:</strong> Mecánica de patear bombas sólidas.</li>
+        <li><strong>Nivel 10:</strong> Modo 2 Jugadores humanos simultáneos en la misma pantalla.</li>
+    </ol>
+
+    <h2>8. Modo 2 Jugadores y Selección de Personajes</h2>
+    <p>Se implementó el estado <code>EstadoJuego.SeleccionPersonajes</code> accesible desde el botón <strong>"2 JUGADORES"</strong> en el menú principal:</p>
+    <ul>
+        <li><strong>Distribución en 4 esquinas:</strong>
+            <ul>
+                <li><strong>Player 1:</strong> Esquina superior izquierda <code>(1, 1)</code>.</li>
+                <li><strong>Player 2:</strong> Esquina contraria inferior derecha <code>(ColumnasMapa - 2, FilasMapa - 2)</code>.</li>
+                <li><strong>IA 1:</strong> Esquina superior derecha <code>(ColumnasMapa - 2, 1)</code>.</li>
+                <li><strong>IA 2:</strong> Esquina inferior izquierda <code>(1, FilasMapa - 2)</code>.</li>
+            </ul>
+        </li>
+        <li><strong>Regla de Elección Única:</strong> La selección presenta a Steve, Creeper, Zombi y Esqueleto. El personaje elegido por Player 1 queda bloqueado para Player 2, y los 2 personajes sobrantes se asignan automáticamente a las dos IAs. <em>No se repite ningún personaje en la partida</em>.</li>
+        <li><strong>Controles PC (Teclado):</strong>
+            <ul>
+                <li><strong>Player 1:</strong> Solo flechas (sin letras), bombas con <code>[J]</code> y <code>[H]</code>, pausa/menú con <code>[E]</code>.</li>
+                <li><strong>Player 2:</strong> Movimiento con <code>WASD</code>, bombas con <code>[Q]</code> y <code>[ESPACIO]</code>, pausa con <code>[ENTER]</code>.</li>
+            </ul>
+        </li>
+        <li><strong>Controles Arcade:</strong>
+            <ul>
+                <li><strong>Player 1:</strong> Palanca flechas, bombas con <code>[F]</code> y <code>[G]</code>, pausa con botón azul <code>[O]</code>.</li>
+                <li><strong>Player 2:</strong> Palanca <code>WASD</code>, bombas con <code>[J]</code> y <code>[H]</code>, pausa con botón azul <code>[ENTER]</code>.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>9. Sistema de Power-Ups con Activación por Teclas y Texturas Exclusivas</h2>
+    <p>Se crearon 5 texturas pixel-art procedurales en memoria gráfica (<code>Texture2D</code> de 32x32):</p>
+    <ul>
+        <li><strong>Escudo:</strong> 8 segundos de invulnerabilidad total contra explosiones con aura cian.</li>
+        <li><strong>Velocidad:</strong> 10 segundos de velocidad multiplicada x2 (250 px/s).</li>
+        <li><strong>Colocación Rápida:</strong> 12 segundos con mecha rápida (0.65s) y +2 bombas simultáneas.</li>
+        <li><strong>Bomba Potenciada:</strong> Bomba morada con la textura base que inflige 2 de daño.</li>
+        <li><strong>Vida Extra:</strong> Se activa automáticamente al agarrarlo sumando +1 corazón de vida.</li>
+    </ul>
+
+    <h3>Mapeo de Activación por Teclas (Invertido en Teclado)</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px; text-align: center;">
+        <thead>
+            <tr style="background-color: #f1f3f4; border-bottom: 2px solid #dadce0;">
+                <th style="padding: 10px; border: 1px solid #dadce0; text-align: left;">Power-Up</th>
+                <th style="padding: 10px; border: 1px solid #dadce0;">PC Teclado P1</th>
+                <th style="padding: 10px; border: 1px solid #dadce0;">PC Teclado P2</th>
+                <th style="padding: 10px; border: 1px solid #dadce0;">Arcade P1</th>
+                <th style="padding: 10px; border: 1px solid #dadce0;">Arcade P2</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #dadce0; text-align: left; font-weight: bold;">Escudo</td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>U</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>1</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>Y</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>B</code></td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px; border: 1px solid #dadce0; text-align: left; font-weight: bold;">Velocidad x2</td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>I</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>2</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>X</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>N</code></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #dadce0; text-align: left; font-weight: bold;">Colocación Rápida</td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>O</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>3</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>C</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>M</code></td>
+            </tr>
+            <tr style="background-color: #fafafa;">
+                <td style="padding: 8px; border: 1px solid #dadce0; text-align: left; font-weight: bold;">Bomba Potenciada</td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>P</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>4</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>V</code></td>
+                <td style="padding: 8px; border: 1px solid #dadce0;"><code>Espacio</code></td>
+            </tr>
+            <tr>
+                <td style="padding: 8px; border: 1px solid #dadce0; text-align: left; font-weight: bold;">Vida Extra</td>
+                <td colspan="4" style="padding: 8px; border: 1px solid #dadce0; color: #188038; font-weight: bold;">Activación Automática al recoger (+1 Vida)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
